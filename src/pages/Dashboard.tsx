@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { calculateMaintenanceStatus } from "@/lib/maintenance-utils";
-import { requiresMeterUpdate } from "@/lib/equipment-activity";
+import { isEquipmentAvailable, requiresMeterUpdate } from "@/lib/equipment-activity";
 import {
   ChecklistOverviewItem,
   DashboardHero,
@@ -408,7 +408,11 @@ export default function Dashboard() {
     const activeOrders = data.workOrders.filter((order: any) => order.status !== "done");
     const criticalOrders = activeOrders.filter((order: any) => priorityWeights[order.priority] >= priorityWeights.high);
     const waitingPartsOrders = activeOrders.filter((order: any) => inferWaitingParts(order));
-    const stoppedEquipments = data.equipments.filter((equipment: any) => equipment.status !== "active");
+    const urgentEquipmentIds = new Set(data.workOrders
+      .filter((order: any) => ["open", "in_progress"].includes(order.status) && String(order.priority).toLowerCase() === "urgent")
+      .map((order: any) => order.equipment_id));
+    const equipmentAvailable = (equipment: any) => isEquipmentAvailable(equipment, urgentEquipmentIds.has(equipment.id));
+    const stoppedEquipments = data.equipments.filter((equipment: any) => !equipmentAvailable(equipment));
 
     const fuelMetrics = data.fuelRecords.reduce((acc: Record<string, FuelMetricRecord[]>, record: any) => {
       const targetId = record.target_equipment_id;
@@ -481,7 +485,10 @@ export default function Dashboard() {
 
     const priorityRanking = [
       ...criticalOrders
-        .filter((order: any) => equipmentMap[order.equipment_id]?.status !== "active")
+        .filter((order: any) => {
+          const equipment = equipmentMap[order.equipment_id];
+          return equipment && !equipmentAvailable(equipment);
+        })
         .map((order: any) => ({
           id: `p1-${order.id}`,
           title: `${equipmentMap[order.equipment_id]?.name || "Equipamento"} parado com OS #${order.os_number}`,
@@ -575,7 +582,7 @@ export default function Dashboard() {
 
     const openRequests = data.requests.filter((request: any) => request.status === "open").length;
     const inProgressRequests = data.requests.filter((request: any) => request.status === "in_progress").length;
-    const activeEquipments = data.equipments.filter((equipment: any) => equipment.status === "active").length;
+    const activeEquipments = data.equipments.filter(equipmentAvailable).length;
 
     // Equipamentos sem atualização de horímetro há mais de 5 dias
     const STALE_DAYS = 5;
@@ -743,7 +750,7 @@ export default function Dashboard() {
         id: "equipments",
         label: "Total equipamentos",
         value: String(data.equipments.length),
-        context: `${stats.activeEquipments} ativos e ${stats.stoppedEquipments.length} parados`,
+        context: `${stats.activeEquipments} disponíveis e ${stats.stoppedEquipments.length} parados`,
         icon: Truck,
         onClick: () => navigate("/equipamentos"),
       },
@@ -912,7 +919,7 @@ export default function Dashboard() {
             id: "availability",
             label: "Disponibilidade",
             value: `${data.equipments.length ? Math.round((stats.activeEquipments / data.equipments.length) * 100) : 0}%`,
-            hint: `${stats.activeEquipments}/${data.equipments.length} equipamentos ativos`,
+            hint: `${stats.activeEquipments}/${data.equipments.length} equipamentos disponíveis`,
             tone: stats.stoppedEquipments.length > 0 ? "warning" : "ok",
             icon: KpiIcons.Activity,
             onClick: () => navigate("/equipamentos"),

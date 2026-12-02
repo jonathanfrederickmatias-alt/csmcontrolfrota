@@ -1,5 +1,7 @@
 # Selected security findings
 
+- [x] Count unused inactive assets as available in dashboard totals, retaining urgent maintenance blocks and excluding inactive assets from meter alerts.
+
 - [x] Restrict report settings to administrators and managers.
 - [x] Scope public maintenance submissions to the scanned asset, including offline synchronization.
 - [x] Bind signed-in photo uploads to their owner.

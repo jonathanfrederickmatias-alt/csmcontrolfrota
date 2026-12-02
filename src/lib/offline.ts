@@ -1,4 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
+import { qrClient } from '@/lib/qr-client';
+import { maintenanceSubmissionScope } from '@/lib/maintenance-submission';
 
 /**
  * Offline-first queue for checklists, maintenance requests and fuel records.
@@ -151,10 +153,18 @@ export async function removeFromQueue(id: string) {
   emitChange();
 }
 
+async function submissionClient(table: string, payload: Record<string, unknown>) {
+  const scope = maintenanceSubmissionScope(table, payload);
+  if (!scope) return supabase;
+  const { data } = await supabase.auth.getSession();
+  return data.session ? supabase : qrClient(scope);
+}
+
 async function runOp(op: QueueOp) {
   if (op.kind === 'insert') {
     const payload = (await resolvePhotoRefs(op.payload)) as Record<string, never>;
-    const { error } = await supabase.from(op.table).insert([payload] as never);
+    const client = await submissionClient(op.table, payload);
+    const { error } = await client.from(op.table).insert([payload] as never);
     if (error) throw error;
     return;
   }
@@ -209,7 +219,8 @@ export async function submitRecord(
 ): Promise<{ queued: boolean }> {
   const hasOfflinePhoto = JSON.stringify(payload).includes(OFFLINE_PHOTO_PREFIX);
   if (navigator.onLine && !hasOfflinePhoto) {
-    const { error } = await supabase.from(table).insert([payload] as never);
+    const client = await submissionClient(table, payload);
+    const { error } = await client.from(table).insert([payload] as never);
     if (!error) return { queued: false };
   }
   await enqueue({ kind: 'insert', table, payload }, label);

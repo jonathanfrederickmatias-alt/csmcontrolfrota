@@ -78,6 +78,20 @@
       "when": 1795727711424,
       "tag": "0010_scope_qr_policies_by_header",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796232859228,
+      "tag": "0011_restrict_selected_report_request_photo_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796232872884,
+      "tag": "0012_qualify_qr_request_tenant_validation",
+      "breakpoints": true
     }
   ]
 }

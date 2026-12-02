@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { DBEquipment } from "@/lib/supabase-types";
-import { Plus, Trash2, Truck, Loader2, Pencil, Printer } from "lucide-react";
+import { Plus, Trash2, Truck, Loader2, Pencil, Printer, Power } from "lucide-react";
+import { toggledEquipmentStatus } from "@/lib/equipment-activity";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -27,6 +28,7 @@ export default function EquipmentPage() {
   const [typeFilter, setTypeFilter] = useState('all');
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [changingActivity, setChangingActivity] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [selectedEq, setSelectedEq] = useState<DBEquipment | null>(null);
@@ -146,6 +148,25 @@ export default function EquipmentPage() {
     fetchData();
   };
 
+  const handleToggleActivity = async (eq: DBEquipment) => {
+    setChangingActivity(true);
+    try {
+      const { data: urgentOrders, error: urgentError } = await supabase.from('work_orders')
+        .select('id').eq('equipment_id', eq.id).in('status', ['open', 'in_progress']).ilike('priority', 'urgent').limit(1);
+      if (urgentError) throw urgentError;
+      const status = toggledEquipmentStatus(eq.status, Boolean(urgentOrders?.length));
+      const { data, error } = await supabase.from('equipments').update({ status }).eq('id', eq.id).select().single();
+      if (error) throw error;
+      setSelectedEq(data as DBEquipment);
+      setEquipments(current => current.map(item => item.id === eq.id ? data as DBEquipment : item));
+      toast.success(status === 'inactive' ? 'Ativo desativado. Histórico preservado.' : 'Ativo reativado.');
+    } catch {
+      toast.error('Não foi possível alterar a situação do ativo. Tente novamente.');
+    } finally {
+      setChangingActivity(false);
+    }
+  };
+
   const handleDelete = async (id: string) => {
     if (!confirm("Excluir este equipamento? Histórico de manutenção e OS serão mantidos sem vínculo.")) return;
     const { error } = await supabase.from('equipments').delete().eq('id', id);
@@ -163,7 +184,9 @@ export default function EquipmentPage() {
     const rows = filteredEquipments.map(eq => {
       const blocked = blockedIds.has(eq.id);
       const ins = insuranceFor(eq.id);
-      const releaseBadge = blocked
+      const releaseBadge = eq.status === 'inactive'
+        ? '<span>DESATIVADO</span>'
+        : blocked
         ? '<span style="color:#b91c1c;font-weight:700">NÃO LIBERADO</span>'
         : '<span style="color:#15803d;font-weight:700">LIBERADO</span>';
       const insuranceCell = ins
@@ -215,7 +238,7 @@ export default function EquipmentPage() {
 
 
   const typeLabels: Record<string, string> = { machine: 'Máquina', truck: 'Caminhão', combo: 'Comboio' };
-  const statusLabels: Record<string, string> = { active: 'Ativo', maintenance: 'Não Liberado (OS Urgente)', inactive: 'Inativo' };
+  const statusLabels: Record<string, string> = { active: 'Ativo', maintenance: 'Não Liberado (OS Urgente)', inactive: 'Desativado' };
   const statusColors: Record<string, string> = { active: 'bg-green-500/10 text-green-500', maintenance: 'bg-red-500/10 text-red-600', inactive: 'bg-red-500/10 text-red-500' };
 
   const tabLabel = activeTab === 'own' ? 'Equipamento' : 'Equipamento Terceiro';
@@ -244,7 +267,9 @@ export default function EquipmentPage() {
               </span>
             </div>
             <div className="mt-2">
-              {blockedIds.has(eq.id) ? (
+              {eq.status === 'inactive' ? (
+                <span className="text-xs font-medium text-muted-foreground">Desativado</span>
+              ) : blockedIds.has(eq.id) ? (
                 <span className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-full bg-red-500/15 text-red-600 font-bold border border-red-500/30">
                   ✕ Não Liberado
                 </span>
@@ -374,7 +399,9 @@ export default function EquipmentPage() {
                   </div>
                   <div className="bg-secondary/50 rounded-lg p-3">
                     <p className="text-xs text-muted-foreground">Liberação</p>
-                    {blockedIds.has(selectedEq.id) ? (
+                    {selectedEq.status === 'inactive' ? (
+                      <p className="font-semibold text-muted-foreground">Desativado</p>
+                    ) : blockedIds.has(selectedEq.id) ? (
                       <p className="font-bold text-red-600">✕ Não Liberado</p>
                     ) : (
                       <p className="font-bold text-green-600">✓ Liberado</p>
@@ -443,6 +470,10 @@ export default function EquipmentPage() {
                     </div>
                   )}
                 </div>
+                <Button variant="outline" className="w-full gap-2" disabled={changingActivity} onClick={() => handleToggleActivity(selectedEq)}>
+                  {changingActivity ? <Loader2 className="w-4 h-4 animate-spin" /> : <Power className="w-4 h-4" />}
+                  {selectedEq.status === 'inactive' ? 'Reativar ativo' : 'Desativar ativo'}
+                </Button>
                 <div className="flex gap-2 pt-2">
                   <Button onClick={() => openEdit(selectedEq)} className="flex-1 gap-2">
                     <Pencil className="w-4 h-4" /> Editar

@@ -19,16 +19,17 @@ export type Database = {
           category: string
           created_at: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           name: string
           tenant_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           name: string
           tenant_id: string
           updated_at?: string
@@ -37,7 +38,7 @@ export type Database = {
           category?: string
           created_at?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           name?: string
           tenant_id?: string
           updated_at?: string
@@ -59,26 +60,27 @@ export type Database = {
           equipment_id: string
           hour_meter: number
           id: string
-          items: Json
+          items: NonNullable<Json>
           observations: string | null
           operator_name: string
           photo_url: string | null
-          photos: Json
+          photos: NonNullable<Json>
           status: string
           tenant_id: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date?: string
           equipment_id: string
           hour_meter: number
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           observations?: string | null
           operator_name: string
           photo_url?: string | null
-          photos?: Json
+          photos?: NonNullable<Json>
           status?: string
           tenant_id: string
           type?: string
@@ -89,11 +91,11 @@ export type Database = {
           equipment_id?: string
           hour_meter?: number
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           observations?: string | null
           operator_name?: string
           photo_url?: string | null
-          photos?: Json
+          photos?: NonNullable<Json>
           status?: string
           tenant_id?: string
           type?: string
@@ -137,6 +139,7 @@ export type Database = {
           tenant_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           document_name?: string | null
@@ -190,6 +193,7 @@ export type Database = {
           updated_at: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           chassis?: string | null
@@ -268,6 +272,7 @@ export type Database = {
           record_id: string | null
           tenant_id: string
         }
+        ComputedFields: never
         Insert: {
           alert_key: string
           dismissed_at?: string
@@ -305,6 +310,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -347,6 +353,7 @@ export type Database = {
           unit_price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fuel_type: string
@@ -385,7 +392,7 @@ export type Database = {
           combo_equipment_id: string | null
           created_at: string
           date: string
-          extra_items: Json
+          extra_items: NonNullable<Json>
           fuel_type: string | null
           hour_meter: number | null
           hour_meter_confirmed: boolean
@@ -396,11 +403,12 @@ export type Database = {
           target_equipment_id: string | null
           tenant_id: string
         }
+        ComputedFields: never
         Insert: {
           combo_equipment_id?: string | null
           created_at?: string
           date?: string
-          extra_items?: Json
+          extra_items?: NonNullable<Json>
           fuel_type?: string | null
           hour_meter?: number | null
           hour_meter_confirmed?: boolean
@@ -415,7 +423,7 @@ export type Database = {
           combo_equipment_id?: string | null
           created_at?: string
           date?: string
-          extra_items?: Json
+          extra_items?: NonNullable<Json>
           fuel_type?: string | null
           hour_meter?: number | null
           hour_meter_confirmed?: boolean
@@ -462,7 +470,7 @@ export type Database = {
           combo_equipment_id: string
           created_at: string
           date: string
-          extra_items: Json
+          extra_items: NonNullable<Json>
           id: string
           invoice_number: string | null
           liters: number
@@ -472,11 +480,12 @@ export type Database = {
           supplier: string | null
           tenant_id: string
         }
+        ComputedFields: never
         Insert: {
           combo_equipment_id: string
           created_at?: string
           date?: string
-          extra_items?: Json
+          extra_items?: NonNullable<Json>
           id?: string
           invoice_number?: string | null
           liters: number
@@ -490,7 +499,7 @@ export type Database = {
           combo_equipment_id?: string
           created_at?: string
           date?: string
-          extra_items?: Json
+          extra_items?: NonNullable<Json>
           id?: string
           invoice_number?: string | null
           liters?: number
@@ -532,10 +541,11 @@ export type Database = {
           period_end: string
           period_start: string
           report_type: string
-          summary: Json
+          summary: NonNullable<Json>
           tenant_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_url?: string | null
@@ -543,7 +553,7 @@ export type Database = {
           period_end: string
           period_start: string
           report_type?: string
-          summary?: Json
+          summary?: NonNullable<Json>
           tenant_id: string
           title: string
         }
@@ -554,7 +564,7 @@ export type Database = {
           period_end?: string
           period_start?: string
           report_type?: string
-          summary?: Json
+          summary?: NonNullable<Json>
           tenant_id?: string
           title?: string
         }
@@ -572,7 +582,7 @@ export type Database = {
         Row: {
           created_at: string
           end_date: string
-          equipment_ids: Json
+          equipment_ids: NonNullable<Json>
           id: string
           insurance_company: string
           notes: string | null
@@ -581,10 +591,11 @@ export type Database = {
           tenant_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_date: string
-          equipment_ids?: Json
+          equipment_ids?: NonNullable<Json>
           id?: string
           insurance_company: string
           notes?: string | null
@@ -596,7 +607,7 @@ export type Database = {
         Update: {
           created_at?: string
           end_date?: string
-          equipment_ids?: Json
+          equipment_ids?: NonNullable<Json>
           id?: string
           insurance_company?: string
           notes?: string | null
@@ -638,11 +649,12 @@ export type Database = {
           operator_name: string | null
           parts_cost: number | null
           photo_url: string | null
-          photos_end: Json
-          photos_start: Json
+          photos_end: NonNullable<Json>
+          photos_start: NonNullable<Json>
           plan_id: string | null
           tenant_id: string
         }
+        ComputedFields: never
         Insert: {
           costs_validated?: boolean
           costs_validated_at?: string | null
@@ -658,8 +670,8 @@ export type Database = {
           operator_name?: string | null
           parts_cost?: number | null
           photo_url?: string | null
-          photos_end?: Json
-          photos_start?: Json
+          photos_end?: NonNullable<Json>
+          photos_start?: NonNullable<Json>
           plan_id?: string | null
           tenant_id: string
         }
@@ -678,8 +690,8 @@ export type Database = {
           operator_name?: string | null
           parts_cost?: number | null
           photo_url?: string | null
-          photos_end?: Json
-          photos_start?: Json
+          photos_end?: NonNullable<Json>
+          photos_start?: NonNullable<Json>
           plan_id?: string | null
           tenant_id?: string
         }
@@ -732,6 +744,7 @@ export type Database = {
           tenant_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -797,7 +810,7 @@ export type Database = {
           equipment_id: string
           hour_meter: number | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string | null
           operator_name: string
           photo_end_url: string | null
@@ -808,13 +821,14 @@ export type Database = {
           tenant_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
           equipment_id: string
           hour_meter?: number | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           operator_name: string
           photo_end_url?: string | null
@@ -831,7 +845,7 @@ export type Database = {
           equipment_id?: string
           hour_meter?: number | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           operator_name?: string
           photo_end_url?: string | null
@@ -881,6 +895,7 @@ export type Database = {
           tenant_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client?: string | null
           cnpj?: string | null
@@ -934,6 +949,7 @@ export type Database = {
           tenant_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -971,6 +987,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -1022,6 +1039,7 @@ export type Database = {
           whatsapp: string | null
           whatsapp_alertas: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           cep?: string | null
@@ -1107,6 +1125,7 @@ export type Database = {
           tenant_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1161,12 +1180,12 @@ export type Database = {
           opening_meter: number | null
           os_number: number
           part_code: string | null
-          parts: Json
+          parts: NonNullable<Json>
           parts_cost: number | null
           photo_end_url: string | null
           photo_start_url: string | null
-          photos_end: Json
-          photos_start: Json
+          photos_end: NonNullable<Json>
+          photos_start: NonNullable<Json>
           priority: string
           service_executed: string | null
           started_at: string | null
@@ -1175,6 +1194,7 @@ export type Database = {
           tenant_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cause_identified?: string | null
           completed_at?: string | null
@@ -1199,12 +1219,12 @@ export type Database = {
           opening_meter?: number | null
           os_number?: number
           part_code?: string | null
-          parts?: Json
+          parts?: NonNullable<Json>
           parts_cost?: number | null
           photo_end_url?: string | null
           photo_start_url?: string | null
-          photos_end?: Json
-          photos_start?: Json
+          photos_end?: NonNullable<Json>
+          photos_start?: NonNullable<Json>
           priority?: string
           service_executed?: string | null
           started_at?: string | null
@@ -1237,12 +1257,12 @@ export type Database = {
           opening_meter?: number | null
           os_number?: number
           part_code?: string | null
-          parts?: Json
+          parts?: NonNullable<Json>
           parts_cost?: number | null
           photo_end_url?: string | null
           photo_start_url?: string | null
-          photos_end?: Json
-          photos_start?: Json
+          photos_end?: NonNullable<Json>
+          photos_start?: NonNullable<Json>
           priority?: string
           service_executed?: string | null
           started_at?: string | null
@@ -1325,13 +1345,16 @@ export type Database = {
         }
         Returns: boolean
       }
-      get_default_tenant_id: { Args: never; Returns: string }
+      get_default_tenant_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_my_roles: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["app_role"][]
       }
       get_my_tenant_branding: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           ativo: boolean
           cep: string
@@ -1368,7 +1391,7 @@ export type Database = {
           whatsapp_alertas: string
         }[]
       }
-      get_my_tenant_id: { Args: never; Returns: string }
+      get_my_tenant_id: { Args: Record<PropertyKey, never>; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1385,7 +1408,7 @@ export type Database = {
         Returns: boolean
       }
       list_my_tenants: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           id: string

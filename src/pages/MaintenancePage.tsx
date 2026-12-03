@@ -87,6 +87,7 @@ export default function MaintenancePage() {
   const [planStatusFilters, setPlanStatusFilters] = useState<Array<'ok' | 'approaching' | 'overdue'>>([]);
   const [requestStatusFilter, setRequestStatusFilter] = useState('all');
   const [osStatusFilter, setOsStatusFilter] = useState('all');
+  const [osPriorityFilter, setOsPriorityFilter] = useState('all');
   const [completedFilter, setCompletedFilter] = useState('all');
   // Photo dialog state
   const [photoDialog, setPhotoDialog] = useState<{ requestId: string; targetStatus: 'in_progress' | 'done'; label: string } | null>(null);
@@ -509,7 +510,8 @@ export default function MaintenancePage() {
   const filteredOrders = workOrders
     .filter(o => osFilter === 'all' || o.equipment_id === osFilter)
     .filter(o => matchesObra(o.equipment_id))
-    .filter(o => osStatusFilter === 'all' || o.status === osStatusFilter);
+    .filter(o => osStatusFilter === 'all' || o.status === osStatusFilter)
+    .filter(o => osPriorityFilter === 'all' || o.priority === osPriorityFilter);
 
   // Serviços Realizados: histórico (vem de OS concluídas + planos concluídos + manuais)
   // Só aparecem aqui depois que o master fizer a valoração (lançar os custos)
@@ -1007,6 +1009,16 @@ export default function MaintenancePage() {
                   <SelectItem value="open">Aberta</SelectItem>
                   <SelectItem value="in_progress">Em andamento</SelectItem>
                   <SelectItem value="done">Concluída</SelectItem>
+                </SelectContent>
+              </Select>
+              <Select value={osPriorityFilter} onValueChange={setOsPriorityFilter}>
+                <SelectTrigger className="w-48"><SelectValue placeholder="Filtrar por prioridade" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todas as prioridades</SelectItem>
+                  <SelectItem value="low">Baixa</SelectItem>
+                  <SelectItem value="medium">Média</SelectItem>
+                  <SelectItem value="high">Alta</SelectItem>
+                  <SelectItem value="urgent">Urgente</SelectItem>
                 </SelectContent>
               </Select>
             </div>
